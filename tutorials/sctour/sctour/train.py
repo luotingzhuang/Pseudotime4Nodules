@@ -296,7 +296,7 @@ class Trainer:
             X = X.to(self.device)
             Y = Y.to(self.device)
             loss, recon_loss_ec, recon_loss_ode, kl_div, z_div = self.model(X, Y)
-            print('train',recon_loss_ec,recon_loss_ode)
+            print('train loss','recon:',recon_loss_ec.item(),'ode',recon_loss_ode.item())
             loss.backward()
             self.optimizer.step()
 
@@ -330,7 +330,7 @@ class Trainer:
             X = X.to(self.device)
             Y = Y.to(self.device)
             loss, recon_loss_ec, recon_loss_ode, kl_div, z_div = self.model(X, Y)
-            print('val',recon_loss_ec,recon_loss_ode)
+            print('val loss','recon:',recon_loss_ec.item(),'ode',recon_loss_ode.item())
             total_loss += loss.item() * X.size(0)
             ss += X.size(0)
 
