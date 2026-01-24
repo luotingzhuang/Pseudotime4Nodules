@@ -42,21 +42,27 @@ cd Pseudotime4Nodules
 pip install -r requirements.txt
 ```
 
-### 3. :file_folder:Data Requirement
-- TODO
+## :broom: Pipeline
+### 1.Nodule detection
+We used two existing nodule-detection algorithms.
+- [MONAI](https://catalog.ngc.nvidia.com/orgs/nvidia/teams/monaitoolkit/models/monai_lung_nodule_ct_detection?version=0.6.8)
+- [Liao et al.](https://github.com/lfz/DSB2017)
 
-## :broom: Data Preprocessing
-- Nodule detection
-- FMCIB feature extraction
+While MONAI generates outputs in world coordinates, the method by Liao et al. utilizes physical coordinates. Consequently, we mapped the physical coordinates to the world coordinate system to ensure consistency.
+### 2.FMCIB feature extraction
+We used a [foundation model](https://github.com/AIM-Harvard/foundation-cancer-image-biomarker/tree/master) for extracting nodule features.
+This model takes the CT scan and world coordinates of the nodule, and outputs a 4,096-dimensional feature embedding.
+A tutorial for feature extraction can be found [here](https://aim-harvard.github.io/foundation-cancer-image-biomarker/getting-started/quick-start/).
 
-## :broom: Modelling
-
+In the ``features`` folder, we provided the FMCIB features for 2,487 nodules from the [Duke Lung Cancer Screening](https://zenodo.org/records/13799069) data, and for temporal nodules for 49 cases in the [National Lung Screening Trial](https://www.cancerimagingarchive.net/collection/nlst/) data.
+### 3.Modelling
+We provided a tutorial for modeling a [graph-based trajectory inference method](https://github.com/luotingzhuang/Pseudotime4Nodules/blob/main/tutorials/Graph-based%20Tutorial.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://drive.google.com/file/d/1BUDvNceWSNdD11wQ8FeEZp8TpTRS6GZb/view?usp=sharing)
+ and a [deep learning-based method]().
 
 ## Acknowledgements
 This project is based on the code from the following repository:
 - [sctour](https://github.com/LiQian-XC/sctour)
 - [foundation-cancer-image-biomarker](https://github.com/AIM-Harvard/foundation-cancer-image-biomarker/tree/master)
-
 
 ## CONTACT
 If you have any questions, please don't hesitate to contact us at luotingzhuang@g.ucla.edu.
