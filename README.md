@@ -1,7 +1,6 @@
 # From Cross-Sectional CT to Dynamic Insights: Pseudotime-Based Modeling of Lung Nodule Progression
 
-![OpenReview](https://img.shields.io/badge/OpenReview-8C1515?style=flat&logo=OpenReview&logoColor=white](https://openreview.net/forum?id=PutMtzGGWV))
-
+[![OpenReview](https://img.shields.io/badge/OpenReview-8C1515?style=flat&logo=OpenReview&logoColor=white)](https://openreview.net/forum?id=PutMtzGGWV)
 
 **Luoting Zhuang<sup>1</sup>, Linh M. Tran<sup>23</sup>, Ashley E. Prosper<sup>1</sup>, William Hsu<sup>1</sup>**
 
